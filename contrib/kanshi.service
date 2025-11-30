@@ -1,0 +1,16 @@
+[Unit]
+Description=Kanshi - dynamic output configuration
+Documentation=man:kanshi(1)
+PartOf=graphical-session.target
+
+Requires=sway-session-initialised.target
+After=sway-session-initialised.target
+
+[Service]
+ExecStart=/usr/bin/kanshi
+ExecReload=/usr/bin/kill -HUP $MAINPID
+Slice=session.slice
+StandardOutput=null
+
+[Install]
+WantedBy=sway-session-initialised.target

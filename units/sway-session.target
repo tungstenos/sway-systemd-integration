@@ -1,0 +1,12 @@
+[Unit]
+Description=Sway session
+OnFailure=sway-session-shutdown.target
+OnFailureJobMode=replace-irreversibly
+DefaultDependencies=no
+RefuseManualStop=yes
+
+BindsTo=graphical-session.target
+Before=graphical-session.target
+
+Requires=sway-session-initialised.target
+After=sway-session-initialised.target

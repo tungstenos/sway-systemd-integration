@@ -1,0 +1,19 @@
+option(
+  'systemduserunitdir',
+  type: 'string',
+  description: 'systemd user unit directory',
+)
+
+option(
+  'kanshi',
+  type: 'feature',
+  value: 'auto',
+  description: 'Install unit files for kanshi',
+)
+
+option(
+  'swayidle',
+  type: 'feature',
+  value: 'auto',
+  description: 'Install unit files for swayidle',
+)

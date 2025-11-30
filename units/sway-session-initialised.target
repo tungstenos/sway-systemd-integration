@@ -1,0 +1,14 @@
+[Unit]
+Description=Sway session is initialised
+OnFailure=sway-session-shutdown.target
+OnFailureJobMode=replace-irreversibly
+DefaultDependencies=no
+RefuseManualStart=yes
+RefuseManualStop=yes
+
+Requires=sway-session-pre.target
+After=sway-session-pre.target
+
+Requisite=sway-session.target
+PartOf=sway-session.target
+Before=sway-session.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Session services which should run early before the Sway session is brought up
+OnFailure=sway-session-shutdown.target
+OnFailureJobMode=replace-irreversibly
+DefaultDependencies=no
+RefuseManualStart=yes
+RefuseManualStop=yes
+
+Requires=graphical-session-pre.target
+After=graphical-session-pre.target
+
+Requisite=sway-session-initialised.target
+PartOf=sway-session-initialised.target
+Before=sway-session-initialised.target

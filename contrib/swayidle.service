@@ -1,0 +1,17 @@
+[Unit]
+Description=Idle manager for Wayland
+Documentation=man:swayidle(1)
+PartOf=graphical-session.target
+
+Requires=sway-session-initialised.target
+After=sway-session-initialised.target
+
+[Service]
+Type=simple
+Slice=session.slice
+ExecStart=/usr/bin/swayidle
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=sway-session-initialised.target
